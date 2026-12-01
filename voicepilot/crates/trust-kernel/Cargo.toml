@@ -64,7 +64,7 @@ tracing-test = { version = "0.2", features = ["no-env-filter"] }
 # Wave 4 Task 4.1:官方 Rust MCP SDK(rmcp)parity 验证 —— 仅 dev-dependency,
 # 只在 `tests/rmcp_parity.rs` 使用;生产构建不依赖它。许可证 Apache-2.0。
 # `client` feature 提供客户端;`transport-child-process` 提供 TokioChildProcess。
-rmcp = { version = "3.1.3", default-features = false, features = ["client", "transport-child-process"] }
+rmcp = { version = "3.12", default-features = false, features = ["client", "transport-child-process"] }
 
 [features]
 default = ["llm"]
