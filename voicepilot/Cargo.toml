@@ -29,7 +29,7 @@ no-default-features = true
 # (llm/voice/tauri)。与 trust-kernel/default = ["llm"] 配合:downstream 默认需写
 # `default = ["llm"]` 才能保留 LLM 路由能力。
 trust-kernel = { path = "crates/trust-kernel", version = "0.1.0", default-features = false }
-rusqlite = { version = "0.32", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"

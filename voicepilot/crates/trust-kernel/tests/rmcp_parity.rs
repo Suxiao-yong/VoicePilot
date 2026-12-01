@@ -24,7 +24,7 @@
 
 #![cfg(feature = "llm")]
 
-use rmcp::model::{CallToolRequestParams, ClientInfo, ContentBlock};
+use rmcp::model::{CallToolRequestParams, ClientConfig, ContentBlock};
 use rmcp::transport::TokioChildProcess;
 use rmcp::{ClientLifecycleMode, ClientServiceExt};
 use trust_kernel::mcp::client::McpClient;
@@ -142,7 +142,7 @@ fn rmcp_command() -> tokio::process::Command {
 
 /// rmcp:serve + tools/list + tools/call,返回 (工具名列表, call 的 content, is_error)。
 async fn rmcp_round_trip() -> (Vec<String>, Vec<ContentBlock>, Option<bool>) {
-    let client = ClientInfo::default()
+    let client = ClientConfig::default()
         .serve_with_lifecycle(
             TokioChildProcess::new(rmcp_command()).expect("build rmcp child-process transport"),
             ClientLifecycleMode::Initialize,
@@ -234,7 +234,7 @@ fn parity_unknown_tool_returns_minus_32601_for_both() {
 /// 未知 tool → rmcp 也以 error 失败(ServiceError 携带 -32601)。
 #[tokio::test]
 async fn parity_rmcp_unknown_tool_errors() {
-    let client = ClientInfo::default()
+    let client = ClientConfig::default()
         .serve_with_lifecycle(
             TokioChildProcess::new(rmcp_command()).expect("build rmcp child-process transport"),
             ClientLifecycleMode::Initialize,
@@ -264,7 +264,7 @@ async fn parity_stderr_does_not_break_stdout_for_both() {
     assert!(tools.as_array().is_some(), "legacy stdout parse unaffected");
 
     // rmcp:stderr 默认被 tokio 子进程捕获/丢弃,stdout 解析不受影响。
-    let client = ClientInfo::default()
+    let client = ClientConfig::default()
         .serve_with_lifecycle(
             TokioChildProcess::new(rmcp_command()).expect("build rmcp child-process transport"),
             ClientLifecycleMode::Initialize,
@@ -304,7 +304,7 @@ async fn parity_cancellation_and_process_exit_behavior() {
     assert!(!child_alive, "legacy Drop must reap the child process");
 
     // rmcp:cancel 后连接关闭,子进程被终止(cancel 按值消费 client)。
-    let client = ClientInfo::default()
+    let client = ClientConfig::default()
         .serve_with_lifecycle(
             TokioChildProcess::new(rmcp_command()).expect("build rmcp child-process transport"),
             ClientLifecycleMode::Initialize,
