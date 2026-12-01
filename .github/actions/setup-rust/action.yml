@@ -29,3 +29,13 @@ runs:
       with:
         workspaces: voicepilot -> voicepilot/target
         prefix-key: ${{ inputs.cache-key }}
+
+    # Cargo 1.100+ uses per-crate build dirs and does not pre-create target/<profile>/deps.
+    # sherpa-rs-sys 0.6.8 build.rs copies cargs.dll into target/<profile>/deps without mkdir,
+    # panicking on Windows. Pre-create both profile deps dirs relative to repo root.
+    - name: Ensure target deps dirs exist (sherpa-rs-sys Cargo 1.100 workaround)
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory -Force -Path `
+          "${{ github.workspace }}/voicepilot/target/debug/deps", `
+          "${{ github.workspace }}/voicepilot/target/release/deps" | Out-Null
